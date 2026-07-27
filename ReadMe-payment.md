@@ -14,11 +14,57 @@ http://localhost:8088/swagger-ui/index.html
 
 http://localhost:8088/actuator/mappings
 
+#docker build
 
-# jenkins
+docker build -t payment .
 
-# security
+docker run -d --name pay123 -p 8088:8088  payment   
 
+#run with network
+docker network create payment-network
+
+docker run -d \
+  --name mongodb \
+  --network payment-network \
+  -p 27017:27017 \
+  -e MONGO_INITDB_ROOT_USERNAME=admin \
+  -e MONGO_INITDB_ROOT_PASSWORD=admin123 \
+  mongo:latest
+
+  docker run -d \
+  --name payment \
+  --network payment-network \
+  -p 8088:8088 \
+  payment:latest
+
+
+# jenkins with maven  -- inside container
+
+docker pull jenkins/jenkins
+
+docker run -d   --name jen-mvn   -p 10000:8080   -p 50000:50000   jenkins/jenkins
+
+docker exec -u root -it jen-mvn bash
+
+apt-get update
+
+apt-get install -y maven
+
+# jenkins with docker  -- inside container
+
+docker exec -u root -it jen-mvn bash
+
+apt-get update
+
+apt-get install -y docker.io
+
+docker --version
+
+# security Credentials
+Open Jenkins.
+Go to Manage Jenkins → Credentials.
+Select System → Global credentials (unrestricted).
+Click Add Credentials.
 
 # mongo db docker
 
