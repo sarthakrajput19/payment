@@ -17,8 +17,7 @@ import com.example.model.Transaction;
  * Extends MongoRepository to leverage Spring Data MongoDB support.
  */
 @Repository
-public interface TransactionRepository extends MongoRepository<Transaction, String> {
-
+public interface TransactionRepository extends MongoRepository<Transaction, ObjectId> {
     /**
      * Finds a Transaction by its status.
      * 
@@ -39,7 +38,7 @@ public interface TransactionRepository extends MongoRepository<Transaction, Stri
      * @param id the ID of the transaction to search for
      * @return an Optional containing the matching Transaction, or empty if not found
      */
-    Optional<Transaction> findById(String id);
+    Optional<Transaction> findById(ObjectId id);
 
     /**
      * Finds all Transactions by their associated credit card number.

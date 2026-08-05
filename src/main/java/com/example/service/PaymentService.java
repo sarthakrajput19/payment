@@ -303,14 +303,16 @@ public class PaymentService {
 	}
 
 	public String getTransactionStatus(String transactionId) {
-		Optional<Transaction> transaction = transactionRepository.findById(transactionId);
 
-		if (!transaction.isPresent()) {
-			throw new TransactionNotFoundException("Transaction not found for ID: " + transactionId);
-		}
+        Optional<Transaction> transactionOptional =
+                transactionRepository.findById(transactionId);
 
-		return transaction.get().getStatus(); // Assuming the Transaction object has a getStatus() method
-	}
+        if (transactionOptional.isEmpty()) {
+                throw new TransactionNotFoundException("Transaction not found for ID: " + transactionId);
+        }
+
+        return transactionOptional.get().getStatus();
+}
 
 	public void cancelTransaction(String transactionId) {
 		// Fetch the transaction from the database

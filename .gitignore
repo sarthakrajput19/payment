@@ -7,3 +7,24 @@ error.txt
 *.class
 *.jar
 venv-llm/
+# Python virtual environments
+venv/
+venv-llm/
+__pycache__/
+
+# Python generated files
+*.pyc
+*.p
+*.joblib
+
+# Java build
+target/
+
+# Logs
+*.log
+
+# IDE
+.vscode/
+
+# OS
+.DS_Store

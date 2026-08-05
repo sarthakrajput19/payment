@@ -9,7 +9,7 @@ import org.springframework.data.annotation.Id;
 import org.springframework.data.annotation.LastModifiedBy;
 import org.springframework.data.mongodb.core.mapping.DBRef;
 import org.springframework.data.mongodb.core.mapping.Document;
-
+import org.bson.types.ObjectId;
 /**
  * The Transaction class represents a credit card transaction in the system.
  * It contains information about the transaction amount, OTP, status, and
@@ -19,7 +19,7 @@ import org.springframework.data.mongodb.core.mapping.Document;
 public class Transaction {
     
     @Id
-    private String id; // Unique identifier for the transaction
+    private ObjectId id;; // Unique identifier for the transaction
 
     @DBRef
     private CreditCard creditCard; // Reference to the associated credit card
@@ -41,20 +41,15 @@ public class Transaction {
      * 
      * @return the ID of the transaction
      */
-    public String getId() {
-        logger.debug("Getting transaction ID: {}", id);
-        return id;
-    }
+    public ObjectId getId() {
+    logger.debug("Getting transaction ID: {}", id);
+    return id;
+}
 
-    /**
-     * Sets the unique identifier of this transaction.
-     * 
-     * @param id the new ID to set
-     */
-    public void setId(String id) {
-        logger.debug("Setting transaction ID to: {}", id);
-        this.id = id;
-    }
+public void setId(ObjectId id) {
+    logger.debug("Setting transaction ID to: {}", id);
+    this.id = id;
+}
 
     /**
      * Gets the credit card associated with this transaction.
