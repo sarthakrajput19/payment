@@ -26,6 +26,8 @@ services:
     image: payment-gui
     container_name: payment-gui
     restart: always
+    environment:
+      PAYMENT_API_URL: http://payment-service:8088/payment
     ports:
       - "8501:8501"
     depends_on:
